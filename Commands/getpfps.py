@@ -40,7 +40,7 @@ async def MAIN(message, args, level, perms, SERVER):
 
 		await message.channel.send(f"URL for **{name}**'s PFP:\n{s_members[ind].avatar_url_as(format='png')}")
 	
-	if m == "role":
+	if m.startswith("role"):
 		role = " ".join(args[2:])
 		s_roles = SERVER["MAIN"].roles
 		role_names = [r.name for r in s_roles]
@@ -60,7 +60,7 @@ async def MAIN(message, args, level, perms, SERVER):
 			# Add each response to the TSV
 			userobj = BRAIN.get_user(m.id)
 
-			csv_result += f"{m.display_avatar.url},{m.id},{userobj.display_name}\n"
+			csv_result += f"{m.display_avatar.url},{m.id},{userobj.display_name}{','+userobj.name if "with_user" in m}\n"
 
 		with open("getpfps.csv", "w", encoding="utf-8") as f:
 			f.write('\ufeff')
