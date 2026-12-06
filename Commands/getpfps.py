@@ -60,7 +60,7 @@ async def MAIN(message, args, level, perms, SERVER):
 			# Add each response to the TSV
 			userobj = BRAIN.get_user(m.id)
 
-			csv_result += f"{m.display_avatar.url},{m.id},{userobj.display_name}{','+userobj.name if "with_user" in m}\n"
+			csv_result += f"{m.display_avatar.url},{m.id},{userobj.display_name}{','+userobj.name if "with_user" in m else ''}\n"
 
 		with open("getpfps.csv", "w", encoding="utf-8") as f:
 			f.write('\ufeff')
